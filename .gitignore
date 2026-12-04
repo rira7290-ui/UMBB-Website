@@ -1,7 +1,19 @@
-
+# Environment secrets
 .env
-.venv/
+.env.*
+
+# Allow example configuration
+!.env.example
+
+# Python
 __pycache__/
-*.pyc
-instance/
-.pytest_cache/
+*.py[cod]
+venv/
+.venv/
+
+# Local database and uploads
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
