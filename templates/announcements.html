@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements - UMBB{% endblock %}
+
+{% block content %}
+
+<section class="announcements">
+
+    <div class="section-heading">
+
+        <h2>Latest Announcements</h2>
+
+        <p>Stay informed about university news.</p>
+
+    </div>
+
+    <div class="announcements-container">
+
+        {% for announcement in announcements %}
+
+        <article class="announcement-card">
+
+            {% if announcement.image_filename %}
+
+            <img src="{{ url_for('static', filename='uploads/' + announcement.image_filename) }}"
+                alt="{{ announcement.title }}" class="announcement-image">
+
+            {% endif %}
+
+            <div class="announcement-content">
+
+                <div class="announcement-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+
+                <span class="announcement-date">
+                    {{ announcement.category }}
+                </span>
+
+                <h3>{{ announcement.title }}</h3>
+
+                <p>{{ announcement.content }}</p>
+
+                <small>
+                    {{ announcement.created_at.strftime('%Y-%m-%d') }}
+                </small>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <p>No announcements available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

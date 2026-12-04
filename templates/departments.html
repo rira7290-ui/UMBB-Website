@@ -1,0 +1,561 @@
+{% extends "base.html" %}
+
+{% block title %}Departments - UMBB{% endblock %}
+
+{% block content %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/departments.css') }}">
+{% endblock %}
+
+<main class="departments-page">
+
+    <!-- Hero Section -->
+    <section class="departments-hero">
+
+        <div class="hero-content">
+            <span class="hero-label">FACULTY OF SCIENCES · UMBB</span>
+
+            <h1>
+                Discover Our
+                <span>Departments</span>
+            </h1>
+
+            <p>
+                Explore our academic departments, discover their
+                specializations, study programs and opportunities
+                at the University of M'hamed Bougara.
+            </p>
+
+            <a href="#departments-list" class="hero-button">
+                Explore Departments
+                <i class="fas fa-arrow-down"></i>
+            </a>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>05</strong>
+                    <span>Departments</span>
+                </div>
+                <div>
+                    <strong>LMD</strong>
+                    <span>Study System</span>
+                </div>
+                <div>
+                    <strong>UMBB</strong>
+                    <span>University</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-circle hero-circle-one"></div>
+            <div class="hero-circle hero-circle-two"></div>
+
+            <div class="hero-main-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+
+            <div class="floating-icon floating-biology">
+                <i class="fas fa-leaf"></i>
+            </div>
+
+            <div class="floating-icon floating-math">
+                <i class="fas fa-calculator"></i>
+            </div>
+
+            <div class="floating-icon floating-computer">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+
+            <div class="floating-icon floating-physics">
+                <i class="fas fa-atom"></i>
+            </div>
+
+            <div class="floating-icon floating-chemistry">
+                <i class="fas fa-flask"></i>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Departments Section -->
+    <section class="departments-section" id="departments-list">
+
+        <div class="section-heading">
+            <span>ACADEMIC DEPARTMENTS</span>
+            <h2>Explore Our Departments</h2>
+            <p>
+                Find your field of interest and discover the academic
+                programs offered by our Faculty of Sciences.
+            </p>
+        </div>
+
+
+        <div class="departments-grid">
+
+            <!-- BIOLOGY -->
+            <article class="department-card biology-card">
+
+                <div class="department-card-top">
+                    <div class="department-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <span class="department-number">01</span>
+                </div>
+
+                <h3>Biology</h3>
+
+                <p class="department-subtitle">
+                    Life Sciences and Nature
+                </p>
+
+                <p class="department-short-description">
+                    Explore living organisms, biological systems,
+                    biodiversity and life sciences.
+                </p>
+
+                <div class="department-tags">
+                    <span>Biochemistry</span>
+                    <span>Ecology</span>
+                    <span>Biotechnology</span>
+                </div>
+
+                <details class="department-details">
+                    <summary>
+                        <span>Explore Department</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+
+                    <div class="details-content">
+
+                        <h4>About the Department</h4>
+                        <p>
+                            The Department of Biology belongs to the
+                            Faculty of Sciences at the University of
+                            M'hamed Bougara, Boumerdes. It follows the
+                            LMD system: Licence, Master and Doctorate.
+                        </p>
+
+                        <h4>Study System</h4>
+                        <p>
+                            Students begin with a common foundation
+                            in Natural and Life Sciences (SNV),
+                            combining theoretical courses with
+                            practical laboratory work.
+                        </p>
+
+                        <h4>Licence Specializations</h4>
+                        <ul>
+                            <li>Biochemistry</li>
+                            <li>Organism Biology</li>
+                            <li>Animal Biology and Physiology</li>
+                            <li>Molecular Biology</li>
+                            <li>Ecology and Environment</li>
+                            <li>Biotechnology and Agricultural Sciences</li>
+                        </ul>
+
+                        <h4>Useful Links</h4>
+                        <div class="department-links">
+                            <a href="https://www.facebook.com/p/D%C3%A9partement-de-Biologie-FS-UnivBoumerdes-100083057272882/"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-facebook"></i>
+                                Department Facebook Page
+                            </a>
+                        </div>
+
+                    </div>
+                </details>
+
+            </article>
+
+
+            <!-- MATHEMATICS -->
+            <article class="department-card mathematics-card">
+
+                <div class="department-card-top">
+                    <div class="department-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <span class="department-number">02</span>
+                </div>
+
+                <h3>Mathematics</h3>
+
+                <p class="department-subtitle">
+                    Mathematical Sciences
+                </p>
+
+                <p class="department-short-description">
+                    Discover mathematical theories, analytical
+                    methods and scientific problem-solving.
+                </p>
+
+                <div class="department-tags">
+                    <span>Analysis</span>
+                    <span>Algebra</span>
+                    <span>Mathematics</span>
+                </div>
+
+                <details class="department-details">
+                    <summary>
+                        <span>Explore Department</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+
+                    <div class="details-content">
+
+                        <h4>About the Department</h4>
+                        <p>
+                            The Department of Mathematics is part of
+                            the Faculty of Sciences at the University
+                            of M'hamed Bougara, Boumerdes.
+                        </p>
+
+                        <h4>Academic Information</h4>
+                        <p>
+                            The department provides academic
+                            information and study-related updates
+                            through its official university pages.
+                        </p>
+
+                        <h4>Follow Department Updates</h4>
+                        <p>
+                            Students can consult the department's
+                            online pages for announcements,
+                            timetables and examination information.
+                        </p>
+
+                        <h4>Useful Links</h4>
+                        <div class="department-links">
+
+                            <a href="https://fs.univ-boumerdes.dz/departement-de-mathematiques/" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fas fa-globe"></i>
+                                Official Department Website
+                            </a>
+
+                            <a href="https://www.facebook.com/MathsUMBB/?locale=ar_AR" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fab fa-facebook"></i>
+                                Department Facebook Page
+                            </a>
+
+                            <a href="https://fs.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-university"></i>
+                                Faculty of Sciences
+                            </a>
+
+                        </div>
+
+                    </div>
+                </details>
+
+            </article>
+
+
+            <!-- COMPUTER SCIENCE -->
+            <article class="department-card computer-card">
+
+                <div class="department-card-top">
+                    <div class="department-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <span class="department-number">03</span>
+                </div>
+
+                <h3>Computer Science</h3>
+
+                <p class="department-subtitle">
+                    Computing and Information Systems
+                </p>
+
+                <p class="department-short-description">
+                    Discover software engineering, information
+                    systems, web development and artificial intelligence.
+                </p>
+
+                <div class="department-tags">
+                    <span>Software</span>
+                    <span>AI</span>
+                    <span>Web Development</span>
+                </div>
+
+                <details class="department-details">
+                    <summary>
+                        <span>Explore Department</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+
+                    <div class="details-content">
+
+                        <h4>About the Department</h4>
+                        <p>
+                            The Department of Computer Science belongs
+                            to the Faculty of Sciences at the University
+                            of M'hamed Bougara, Boumerdes. It offers
+                            academic and professional training in
+                            computing and information systems.
+                        </p>
+
+                        <h4>Study Programs</h4>
+                        <p>
+                            The department offers different study
+                            pathways, including LMD programs and
+                            engineering training.
+                        </p>
+
+                        <h4>Licence Specializations</h4>
+                        <ul>
+                            <li>Information Systems (Systèmes informatiques)</li>
+                            <li>ISIL - Information Systems and Software Engineering</li>
+                            <li>Web Development and Infographics</li>
+                        </ul>
+
+                        <h4>Master and Advanced Studies</h4>
+                        <ul>
+                            <li>Software Engineering (GL)</li>
+                            <li>Applied Artificial Intelligence (I2A)</li>
+                            <li>Doctoral studies, according to available programs</li>
+                        </ul>
+
+                        <h4>Activities and Digital Platforms</h4>
+                        <p>
+                            The department shares information about
+                            scientific activities, workshops and
+                            digital learning platforms.
+                        </p>
+
+                        <h4>Useful Links</h4>
+                        <div class="department-links">
+
+                            <a href="https://fs.univ-boumerdes.dz/programmes-detudes-departement-informatique-licences/"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-book"></i>
+                                Study Programs
+                            </a>
+
+                            <a href="https://www.facebook.com/depinf/?locale=ar_AR" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fab fa-facebook"></i>
+                                Department Facebook Page
+                            </a>
+
+                            <a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-university"></i>
+                                University Website
+                            </a>
+
+                        </div>
+
+                    </div>
+                </details>
+
+            </article>
+
+
+            <!-- PHYSICS -->
+            <article class="department-card physics-card">
+
+                <div class="department-card-top">
+                    <div class="department-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <span class="department-number">04</span>
+                </div>
+
+                <h3>Physics</h3>
+
+                <p class="department-subtitle">
+                    Matter, Energy and the Universe
+                </p>
+
+                <p class="department-short-description">
+                    Understand the physical principles governing
+                    matter, energy and natural phenomena.
+                </p>
+
+                <div class="department-tags">
+                    <span>Materials</span>
+                    <span>Energy</span>
+                    <span>Radiation</span>
+                </div>
+
+                <details class="department-details">
+                    <summary>
+                        <span>Explore Department</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+
+                    <div class="details-content">
+
+                        <h4>About the Department</h4>
+                        <p>
+                            The Department of Physics belongs to the
+                            Faculty of Sciences at the University of
+                            M'hamed Bougara, Boumerdes. The field
+                            follows the LMD study system.
+                        </p>
+
+                        <h4>Study Programs</h4>
+                        <p>
+                            Students study fundamental concepts of
+                            physics within the field of Material Sciences.
+                        </p>
+
+                        <h4>Licence Specializations</h4>
+                        <ul>
+                            <li>Fundamental Physics</li>
+                            <li>Materials Physics</li>
+                            <li>Radiation Physics</li>
+                            <li>Energy Physics</li>
+                        </ul>
+
+                        <h4>Master and Doctorate</h4>
+                        <p>
+                            Further study and research opportunities
+                            are available according to the department's
+                            current training and research programs.
+                        </p>
+
+                        <h4>Useful Links</h4>
+                        <div class="department-links">
+
+                            <a href="https://fs.univ-boumerdes.dz/departement-de-physique/" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fas fa-globe"></i>
+                                Physics Department Website
+                            </a>
+
+                            <a href="https://fs.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-university"></i>
+                                Faculty of Sciences
+                            </a>
+
+                            <a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-graduation-cap"></i>
+                                University Website
+                            </a>
+
+                        </div>
+
+                    </div>
+                </details>
+
+            </article>
+
+
+            <!-- CHEMISTRY -->
+            <article class="department-card chemistry-card">
+
+                <div class="department-card-top">
+                    <div class="department-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <span class="department-number">05</span>
+                </div>
+
+                <h3>Chemistry</h3>
+
+                <p class="department-subtitle">
+                    Chemical and Material Sciences
+                </p>
+
+                <p class="department-short-description">
+                    Explore chemical substances, materials,
+                    laboratory analysis and scientific research.
+                </p>
+
+                <div class="department-tags">
+                    <span>Organic</span>
+                    <span>Analytical</span>
+                    <span>Materials</span>
+                </div>
+
+                <details class="department-details">
+                    <summary>
+                        <span>Explore Department</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+
+                    <div class="details-content">
+
+                        <h4>About the Department</h4>
+                        <p>
+                            The Department of Chemistry belongs to the
+                            Faculty of Sciences at the University of
+                            M'hamed Bougara, Boumerdes. It follows
+                            the LMD study system.
+                        </p>
+
+                        <h4>Licence Specializations</h4>
+                        <ul>
+                            <li>Materials Chemistry</li>
+                            <li>Organic Chemistry</li>
+                            <li>Analytical Chemistry</li>
+                        </ul>
+
+                        <h4>Master Specializations</h4>
+                        <ul>
+                            <li>Materials Chemistry</li>
+                            <li>Pharmaceutical Chemistry</li>
+                            <li>Environmental Chemistry</li>
+                            <li>Analytical Chemistry</li>
+                            <li>Organic Chemistry</li>
+                        </ul>
+
+                        <h4>Career Opportunities</h4>
+                        <ul>
+                            <li>Laboratory analysis</li>
+                            <li>Quality control</li>
+                            <li>Research and Development (R&D)</li>
+                            <li>Scientific research</li>
+                        </ul>
+
+                        <h4>Useful Links</h4>
+                        <div class="department-links">
+
+                            <a href="https://fs.univ-boumerdes.dz/Menu/offre%20de%20formation%20chimie.html"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-book"></i>
+                                Chemistry Study Programs
+                            </a>
+
+                            <a href="https://gestion-diplome.univ-boumerdes.dz/" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fas fa-graduation-cap"></i>
+                                Doctoral Training Information
+                            </a>
+
+                        </div>
+
+                    </div>
+                </details>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Bottom Section -->
+    <section class="departments-bottom">
+        <div>
+            <span>YOUR ACADEMIC JOURNEY STARTS HERE</span>
+            <h2>Discover. Learn. Innovate.</h2>
+            <p>
+                Explore the scientific fields and find the academic
+                path that matches your interests.
+            </p>
+        </div>
+        <a href="{{ url_for('announcements_page') }}" class="bottom-button">
+            Latest Announcements
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: umbb_database
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: open_the_door
+      POSTGRES_DB: umbb_website
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d umbb_website"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: umbb_website
+    restart: always
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:open_the_door@db:5432/umbb_website
+      COOKIE_SECURE: "false"
+    ports:
+      - "5000:8000"
+    volumes:
+      - uploads_data:/app/static/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "flask --app app init-db &&
+             flask --app app seed-departments &&
+             gunicorn --bind 0.0.0.0:8000 app:app"
+
+volumes:
+  postgres_data:
+  uploads_data:

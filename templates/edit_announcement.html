@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Announcement - UMBB{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="form-card">
+
+        <h2>Edit Announcement</h2>
+
+        <form method="POST">
+            
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Title</label>
+
+            <input type="text" name="title" value="{{ announcement.title }}" maxlength="200" required>
+
+            <label>Category</label>
+
+            <select name="category" required>
+
+                {% for category in [
+                'Academic',
+                'University News',
+                'Events',
+                'Admissions'
+                ] %}
+
+                <option value="{{ category }}" {% if announcement.category==category %} selected {% endif %}>
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Content</label>
+
+            <textarea name="content" required>{{ announcement.content }}</textarea>
+
+            <button type="submit" class="form-button">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

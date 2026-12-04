@@ -1,0 +1,7 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+psycopg[binary]
+python-dotenv
+gunicorn

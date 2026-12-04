@@ -1,0 +1,99 @@
+/* =========================
+   General Settings
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #172b45;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.header {
+    background-color: #082b55;
+    width: 100%;
+}
+
+.navbar {
+    min-height: 65px;
+    padding: 8px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.university-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.university-logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: #b8d8ff;
+}
+
+.admin-button {
+    background-color: #ffffff;
+    color: #082b55;
+    padding: 10px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   Footer
+========================= */
+
+.footer {
+    background-color: #061e3b;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer p {
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 25px !important;
+}

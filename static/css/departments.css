@@ -1,0 +1,704 @@
+/* =========================================
+   DEPARTMENTS PAGE
+========================================= */
+
+.departments-page {
+    --dept-dark: #172d46;
+    --dept-muted: #718096;
+    --dept-primary: #315f8c;
+
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--dept-dark);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.departments-hero {
+    position: relative;
+    min-height: 540px;
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #4779a7;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #172d46;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #4382ad;
+}
+
+.hero-content>p {
+    max-width: 490px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #68798c;
+    margin-bottom: 28px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 25px;
+    border-radius: 50px;
+    background: #315f8c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 9px 22px rgba(49, 95, 140, 0.20);
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background: #23476b;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.hero-button i {
+    font-size: 12px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 38px;
+    margin-top: 45px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hero-stats strong {
+    font-size: 23px;
+    color: #315f8c;
+}
+
+.hero-stats span {
+    font-size: 11px;
+    color: #8492a2;
+}
+
+
+/* =========================================
+   HERO VISUAL / CIRCULAR DESIGN
+========================================= */
+
+.hero-visual {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.hero-circle-one {
+    width: 350px;
+    height: 350px;
+    background: #dceaf3;
+    top: 15px;
+    right: 8%;
+}
+
+.hero-circle-two {
+    width: 245px;
+    height: 245px;
+    background: #c4dce9;
+    bottom: 0;
+    left: 15%;
+    opacity: 0.65;
+}
+
+.hero-main-icon {
+    position: relative;
+    z-index: 2;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    box-shadow: 0 20px 55px rgba(34, 69, 98, 0.13);
+    color: #315f8c;
+    font-size: 75px;
+}
+
+.floating-icon {
+    position: absolute;
+    z-index: 3;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(40, 65, 90, 0.12);
+    font-size: 21px;
+}
+
+.floating-biology {
+    color: #4d9871;
+    top: 25px;
+    left: 23%;
+}
+
+.floating-math {
+    color: #7c70bc;
+    top: 75px;
+    right: 9%;
+}
+
+.floating-computer {
+    color: #4382ad;
+    bottom: 45px;
+    right: 12%;
+}
+
+.floating-physics {
+    color: #d18a43;
+    bottom: 15px;
+    left: 24%;
+}
+
+.floating-chemistry {
+    color: #bd7190;
+    top: 48%;
+    left: 2%;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.departments-section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
+}
+
+.section-heading>span {
+    color: #4382ad;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 3vw, 38px);
+    color: #172d46;
+    margin: 13px 0;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #7b8998;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   DEPARTMENTS GRID
+========================================= */
+
+.departments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.department-card {
+    --card-color: #4382ad;
+    --card-light: #eaf2f8;
+
+    padding: 28px;
+    border: 1px solid #edf0f4;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(31, 55, 80, 0.045);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.department-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 17px 38px rgba(31, 55, 80, 0.09);
+}
+
+.biology-card {
+    --card-color: #4d9871;
+    --card-light: #edf6f0;
+}
+
+.mathematics-card {
+    --card-color: #8174ba;
+    --card-light: #f1eff9;
+}
+
+.computer-card {
+    --card-color: #4382ad;
+    --card-light: #eaf2f8;
+}
+
+.physics-card {
+    --card-color: #d18a43;
+    --card-light: #fbf3e9;
+}
+
+.chemistry-card {
+    --card-color: #bd7190;
+    --card-light: #f9eff3;
+}
+
+.department-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.department-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: var(--card-light);
+    color: var(--card-color);
+    font-size: 25px;
+}
+
+.department-number {
+    color: #c5cdd6;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.department-card h3 {
+    font-size: 24px;
+    color: #172d46;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.department-subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--card-color);
+    margin-bottom: 14px;
+}
+
+.department-short-description {
+    color: #7b8998;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 48px;
+    margin-bottom: 17px;
+}
+
+.department-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 23px;
+}
+
+.department-tags span {
+    display: inline-block;
+    background: var(--card-light);
+    color: var(--card-color);
+    padding: 7px 11px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   EXPANDABLE DEPARTMENT DETAILS
+========================================= */
+
+.department-details {
+    border-top: 1px solid #edf0f4;
+    padding-top: 17px;
+}
+
+.department-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--card-color);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+}
+
+.department-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.department-details summary i {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.department-details[open] summary i {
+    transform: rotate(180deg);
+}
+
+.department-details summary:hover {
+    opacity: 0.75;
+}
+
+.details-content {
+    padding-top: 22px;
+    animation: detailsFade 0.35s ease;
+}
+
+@keyframes detailsFade {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.details-content h4 {
+    color: #263f58;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 19px 0 9px;
+}
+
+.details-content h4:first-child {
+    margin-top: 0;
+}
+
+.details-content p {
+    color: #788697;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.details-content ul {
+    padding-left: 20px;
+    margin: 9px 0 16px;
+}
+
+.details-content li {
+    color: #788697;
+    font-size: 13px;
+    line-height: 1.9;
+    padding-left: 3px;
+}
+
+.details-content li::marker {
+    color: var(--card-color);
+}
+
+.department-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.department-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    color: var(--card-color);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.department-links a:hover {
+    transform: translateX(4px);
+    text-decoration: underline;
+}
+
+.department-links a i {
+    width: 18px;
+    text-align: center;
+}
+
+
+/* =========================================
+   BOTTOM CALL TO ACTION
+========================================= */
+
+.departments-bottom {
+    position: relative;
+    overflow: hidden;
+    margin: 10px 8% 75px;
+    padding: 45px 50px;
+    border-radius: 22px;
+    background: #edf4f8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.departments-bottom>div {
+    position: relative;
+    z-index: 1;
+}
+
+.departments-bottom span {
+    color: #4382ad;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.departments-bottom h2 {
+    color: #172d46;
+    font-size: 27px;
+    margin: 10px 0;
+    font-weight: 800;
+}
+
+.departments-bottom p {
+    color: #75869a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.bottom-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 14px 21px;
+    border-radius: 50px;
+    background: #315f8c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.bottom-button:hover {
+    background: #23476b;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .departments-hero {
+        padding: 65px 6%;
+        grid-template-columns: 1fr 0.8fr;
+    }
+
+    .hero-circle-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .hero-circle-two {
+        width: 200px;
+        height: 200px;
+    }
+
+    .hero-main-icon {
+        width: 150px;
+        height: 150px;
+        font-size: 60px;
+    }
+
+    .departments-section {
+        padding: 70px 6%;
+    }
+
+    .departments-bottom {
+        margin-left: 6%;
+        margin-right: 6%;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .departments-hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7% 35px;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-content>p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-stats {
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+        margin-top: 10px;
+    }
+
+    .hero-circle-one {
+        width: 270px;
+        height: 270px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .hero-circle-two {
+        width: 185px;
+        height: 185px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .hero-main-icon {
+        width: 135px;
+        height: 135px;
+        font-size: 52px;
+    }
+
+    .floating-biology {
+        left: 12%;
+    }
+
+    .floating-math {
+        right: 10%;
+    }
+
+    .floating-computer {
+        right: 9%;
+    }
+
+    .floating-physics {
+        left: 13%;
+    }
+
+    .floating-chemistry {
+        left: 0;
+    }
+
+    .departments-section {
+        padding: 55px 6%;
+    }
+
+    .departments-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .department-card {
+        padding: 23px;
+    }
+
+    .department-short-description {
+        min-height: auto;
+    }
+
+    .departments-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 25px;
+        margin: 5px 6% 50px;
+    }
+
+    .departments-bottom h2 {
+        font-size: 23px;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .hero-stats strong {
+        font-size: 19px;
+    }
+
+    .hero-stats span {
+        font-size: 10px;
+    }
+
+    .department-card h3 {
+        font-size: 21px;
+    }
+}
