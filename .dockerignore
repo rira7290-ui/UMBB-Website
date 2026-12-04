@@ -1,6 +1,6 @@
-
-.venv
-__pycache__
-.git
 .env
+.git
+__pycache__
 *.pyc
+.venv
+venv

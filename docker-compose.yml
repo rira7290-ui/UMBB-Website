@@ -29,7 +29,8 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       COOKIE_SECURE: "false"
     ports:
-      - "5000:8000"
+      - "5000:8000"  
+      - "8000:8000"
     volumes:
       - uploads_data:/app/static/uploads
     depends_on:
