@@ -394,6 +394,25 @@ def delete_announcement(id):
 
 
 # ==================================================
+# 4.1 ABOUT UNIVERSITY PAGE
+# ==================================================
+
+@app.route("/about")
+def about_page():
+    return render_template("about.html")
+
+
+# ==================================================
+# 4.2 STUDENT SERVICES PAGE
+# ==================================================
+
+@app.route("/services")
+def services_page():
+    return render_template("services.html")
+
+
+
+# ==================================================
 # 10. ADMIN LOGOUT
 # ==================================================
 

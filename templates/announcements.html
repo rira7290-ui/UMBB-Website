@@ -4,58 +4,483 @@
 
 {% block content %}
 
-<section class="announcements">
+<style>
+    /* =========================================
+   UMBB ANNOUNCEMENTS - AURORA DESIGN
+========================================= */
 
-    <div class="section-heading">
+    .umbb-announcements {
+        position: relative;
+        min-height: 80vh;
+        padding: 85px 0 100px;
+        overflow: hidden;
+        isolation: isolate;
+        background:
+            radial-gradient(ellipse at 5% 10%, rgba(20, 105, 119, .48), transparent 42%),
+            radial-gradient(ellipse at 90% 15%, rgba(117, 75, 126, .42), transparent 42%),
+            radial-gradient(ellipse at 85% 90%, rgba(170, 132, 74, .25), transparent 40%),
+            linear-gradient(115deg, #092d3a 0%, #102b40 48%, #29243c 100%);
+    }
 
-        <h2>Latest Announcements</h2>
+    /* Soft floating background shapes */
 
-        <p>Stay informed about university news.</p>
+    .umbb-announcements::before,
+    .umbb-announcements::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(2px);
+    }
 
-    </div>
+    .umbb-announcements::before {
+        width: 430px;
+        height: 430px;
+        top: -170px;
+        left: -140px;
+        background: rgba(75, 190, 190, .09);
+    }
 
-    <div class="announcements-container">
+    .umbb-announcements::after {
+        width: 520px;
+        height: 520px;
+        right: -190px;
+        bottom: -220px;
+        background: rgba(202, 160, 105, .09);
+    }
 
-        {% for announcement in announcements %}
+    /* Heading */
 
-        <article class="announcement-card">
+    .umbb-ann-heading {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto 55px;
+        padding: 0 22px;
+        text-align: center;
+    }
 
-            {% if announcement.image_filename %}
+    .umbb-ann-eyebrow {
+        display: inline-block;
+        color: #a9d9d8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+    }
 
-            <img src="{{ url_for('static', filename='uploads/' + announcement.image_filename) }}"
-                alt="{{ announcement.title }}" class="announcement-image">
+    .umbb-ann-heading h1 {
+        color: #ffffff;
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 750;
+        line-height: 1.2;
+        margin: 0 0 17px;
+    }
 
-            {% endif %}
+    .umbb-ann-heading p {
+        color: #d0dce3;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0;
+    }
 
-            <div class="announcement-content">
+    /* Carousel viewport */
 
-                <div class="announcement-icon">
-                    <i class="fa-solid fa-bullhorn"></i>
-                </div>
+    .umbb-ann-viewport {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        overflow: hidden;
+        direction: ltr;
+        padding: 15px 0 30px;
+    }
 
-                <span class="announcement-date">
-                    {{ announcement.category }}
-                </span>
+    /* Moving track */
 
-                <h3>{{ announcement.title }}</h3>
+    .umbb-ann-track {
+        display: flex;
+        width: max-content;
+        direction: ltr;
+        will-change: transform;
+        animation: umbbAnnMove 38s linear infinite;
+    }
 
-                <p>{{ announcement.content }}</p>
+    /* Each repeated group has exactly the same layout */
 
-                <small>
-                    {{ announcement.created_at.strftime('%Y-%m-%d') }}
-                </small>
+    .umbb-ann-group {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: stretch;
+        gap: 26px;
+        padding-right: 26px;
+    }
+
+    /* Vertical card */
+
+    .umbb-ann-card {
+        width: 340px;
+        flex: 0 0 340px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        background: #ffffff;
+        border: 1px solid rgba(255, 255, 255, .65);
+        border-radius: 19px;
+
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .umbb-ann-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, .22);
+    }
+
+    /* Image area */
+
+    .umbb-ann-image {
+        position: relative;
+        width: 100%;
+        height: 215px;
+        flex: 0 0 215px;
+        overflow: hidden;
+        background: #e9eef2;
+    }
+
+    .umbb-ann-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .55s ease;
+    }
+
+    .umbb-ann-card:hover .umbb-ann-image img {
+        transform: scale(1.045);
+    }
+
+    /* Fallback when announcement has no image */
+
+    .umbb-ann-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #477d85;
+        background: linear-gradient(135deg, #e7f0f0, #e9e8f0);
+    }
+
+    .umbb-ann-placeholder i {
+        font-size: 42px;
+    }
+
+    .umbb-ann-placeholder span {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    /* Category */
+
+    .umbb-ann-category {
+        position: absolute;
+        left: 17px;
+        bottom: 15px;
+        max-width: calc(100% - 34px);
+        padding: 7px 13px;
+        border-radius: 30px;
+        background: #ffffff;
+        color: #174c58;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+    }
+
+    /* Card body */
+
+    .umbb-ann-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 23px 23px 20px;
+    }
+
+    .umbb-ann-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #84919b;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .3px;
+    }
+
+    .umbb-ann-date i {
+        color: #43818a;
+    }
+
+    .umbb-ann-body h2 {
+        color: #173744;
+        font-size: 19px;
+        font-weight: 750;
+        line-height: 1.45;
+        margin: 15px 0 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .umbb-ann-body p {
+        color: #64747e;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0 0 20px;
+        overflow-wrap: anywhere;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .umbb-ann-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-top: 1px solid #edf0f2;
+        padding-top: 15px;
+        margin-top: auto;
+        color: #47727c;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    /* Continuous right-to-left movement */
+
+    @keyframes umbbAnnMove {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* Empty state */
+
+    .umbb-ann-empty {
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 55px 20px;
+        text-align: center;
+        color: #ffffff;
+    }
+
+    .umbb-ann-empty i {
+        font-size: 45px;
+        color: #a9d9d8;
+        margin-bottom: 18px;
+    }
+
+    .umbb-ann-empty h2 {
+        font-size: 23px;
+        margin: 0 0 10px;
+    }
+
+    .umbb-ann-empty p {
+        color: #d0dce3;
+        line-height: 1.7;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 600px) {
+        .umbb-announcements {
+            padding: 60px 0 70px;
+        }
+
+        .umbb-ann-heading {
+            margin-bottom: 30px;
+        }
+
+        .umbb-ann-card {
+            width: 285px;
+            flex-basis: 285px;
+        }
+
+        .umbb-ann-image {
+            height: 185px;
+            flex-basis: 185px;
+        }
+
+        .umbb-ann-track {
+            animation-duration: 32s;
+        }
+
+        .umbb-ann-group {
+            gap: 18px;
+            padding-right: 18px;
+        }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+        .umbb-ann-track {
+            animation: none;
+        }
+    }
+</style>
+
+
+<section class="umbb-announcements">
+
+    <header class="umbb-ann-heading">
+        <span class="umbb-ann-eyebrow">UNIVERSITY NEWS & UPDATES</span>
+
+        <h1>Announcements</h1>
+
+        <p>
+            Stay informed about the latest news, academic updates
+            and important events at the University of Boumerdes.
+        </p>
+    </header>
+
+
+    {% if announcements %}
+
+    <div class="umbb-ann-viewport">
+
+        <div class="umbb-ann-track">
+
+            <!-- ORIGINAL ANNOUNCEMENTS -->
+            <div class="umbb-ann-group">
+
+                {% for announcement in announcements %}
+
+                <article class="umbb-ann-card">
+
+                    <div class="umbb-ann-image">
+
+                        {% if announcement.image_filename %}
+
+                        <img src="{{ url_for('static', filename='uploads/' + announcement.image_filename) }}"
+                            alt="{{ announcement.title }}" loading="lazy">
+
+                        {% else %}
+
+                        <div class="umbb-ann-placeholder">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>UNIVERSITY ANNOUNCEMENT</span>
+                        </div>
+
+                        {% endif %}
+
+                        <span class="umbb-ann-category">
+                            {{ announcement.category }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="umbb-ann-body">
+
+                        <div class="umbb-ann-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            {{ announcement.created_at.strftime('%d %B %Y') }}
+                        </div>
+
+                        <h2>{{ announcement.title }}</h2>
+
+                        <p>{{ announcement.content }}</p>
+
+                        <div class="umbb-ann-footer">
+                            <i class="fa-solid fa-building-columns"></i>
+                            University of Boumerdes
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
 
             </div>
 
-        </article>
 
-        {% else %}
+            <!-- DUPLICATE FOR SEAMLESS LOOP -->
+            <div class="umbb-ann-group" aria-hidden="true">
 
-        <p>No announcements available.</p>
+                {% for announcement in announcements %}
 
-        {% endfor %}
+                <article class="umbb-ann-card">
+
+                    <div class="umbb-ann-image">
+
+                        {% if announcement.image_filename %}
+
+                        <img src="{{ url_for('static', filename='uploads/' + announcement.image_filename) }}" alt=""
+                            loading="lazy">
+
+                        {% else %}
+
+                        <div class="umbb-ann-placeholder">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>UNIVERSITY ANNOUNCEMENT</span>
+                        </div>
+
+                        {% endif %}
+
+                        <span class="umbb-ann-category">
+                            {{ announcement.category }}
+                        </span>
+
+                    </div>
+
+                    <div class="umbb-ann-body">
+
+                        <div class="umbb-ann-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            {{ announcement.created_at.strftime('%d %B %Y') }}
+                        </div>
+
+                        <h2>{{ announcement.title }}</h2>
+
+                        <p>{{ announcement.content }}</p>
+
+                        <div class="umbb-ann-footer">
+                            <i class="fa-solid fa-building-columns"></i>
+                            University of Boumerdes
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
 
     </div>
+
+    {% else %}
+
+    <div class="umbb-ann-empty">
+        <i class="fa-regular fa-newspaper"></i>
+        <h2>No Announcements Yet</h2>
+        <p>There are currently no announcements available.</p>
+    </div>
+
+    {% endif %}
 
 </section>
 

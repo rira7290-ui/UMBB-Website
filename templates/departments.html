@@ -1,18 +1,17 @@
+```html
 {% extends "base.html" %}
 
 {% block title %}Departments - UMBB{% endblock %}
-
-{% block content %}
 
 {% block page_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/departments.css') }}">
 {% endblock %}
 
+{% block content %}
+
 <main class="departments-page">
 
-    <!-- Hero Section -->
     <section class="departments-hero">
-
         <div class="hero-content">
             <span class="hero-label">FACULTY OF SCIENCES · UMBB</span>
 
@@ -37,12 +36,10 @@
                     <strong>{{ departments|length }}</strong>
                     <span>Departments</span>
                 </div>
-
                 <div>
                     <strong>LMD</strong>
                     <span>Study System</span>
                 </div>
-
                 <div>
                     <strong>UMBB</strong>
                     <span>University</span>
@@ -61,43 +58,32 @@
             <div class="floating-icon floating-biology">
                 <i class="fas fa-leaf"></i>
             </div>
-
             <div class="floating-icon floating-math">
                 <i class="fas fa-calculator"></i>
             </div>
-
             <div class="floating-icon floating-computer">
                 <i class="fas fa-laptop-code"></i>
             </div>
-
             <div class="floating-icon floating-physics">
                 <i class="fas fa-atom"></i>
             </div>
-
             <div class="floating-icon floating-chemistry">
                 <i class="fas fa-flask"></i>
             </div>
         </div>
-
     </section>
 
-
-    <!-- Departments Section -->
     <section class="departments-section" id="departments-list">
 
         <div class="section-heading">
             <span>ACADEMIC DEPARTMENTS</span>
-
             <h2>Explore Our Departments</h2>
-
             <p>
                 Find your field of interest and discover the academic
                 programs offered by our Faculty of Sciences.
             </p>
         </div>
 
-
-        <!-- Dynamic Departments from PostgreSQL -->
         <div class="departments-grid">
 
             {% for department in departments %}
@@ -105,146 +91,105 @@
             {% set dept_name = department.name|lower %}
 
             {% if 'biology' in dept_name %}
-            {% set card_class = 'biology-card' %}
-            {% set dept_icon = 'fa-leaf' %}
-
-            {% elif 'mathematics' in dept_name %}
-            {% set card_class = 'mathematics-card' %}
-            {% set dept_icon = 'fa-calculator' %}
-
-            {% elif 'computer' in dept_name %}
-            {% set card_class = 'computer-card' %}
-            {% set dept_icon = 'fa-laptop-code' %}
-
-            {% elif 'physics' in dept_name %}
-            {% set card_class = 'physics-card' %}
-            {% set dept_icon = 'fa-atom' %}
-
+            {% set dept_image = 'biology.jpg' %}
             {% elif 'chemistry' in dept_name %}
-            {% set card_class = 'chemistry-card' %}
-            {% set dept_icon = 'fa-flask' %}
-
+            {% set dept_image = 'Chemistry.jpg' %}
+            {% elif 'computer' in dept_name %}
+            {% set dept_image = 'Computer_Science.jpg' %}
+            {% elif 'mathematics' in dept_name %}
+            {% set dept_image = 'Mathematics.jpg' %}
+            {% elif 'physics' in dept_name %}
+            {% set dept_image = 'Physics.jpg' %}
             {% else %}
-            {% set card_class = 'computer-card' %}
-            {% set dept_icon = 'fa-graduation-cap' %}
+            {% set dept_image = none %}
             {% endif %}
 
+            <article class="department-card">
 
-            <article class="department-card {{ card_class }}">
-
-                <div class="department-card-top">
-
-                    <div class="department-icon">
-                        <i class="fas {{ dept_icon }}"></i>
+                <div class="department-image">
+                    {% if dept_image %}
+                    <img src="{{ url_for('static', filename='images/department/' ~ dept_image) }}"
+                        alt="{{ department.name }}" loading="lazy">
+                    {% else %}
+                    <div class="department-image-placeholder">
+                        UMBB
                     </div>
+                    {% endif %}
+                </div>
 
-                    <span class="department-number">
-                        {{ "%02d"|format(loop.index) }}
+                <div class="department-card-content">
+
+                    <span class="department-label">
+                        FACULTY OF SCIENCES
                     </span>
 
-                </div>
+                    <h3>{{ department.name }}</h3>
 
+                    <p class="department-short-description">
+                        {{ department.description }}
+                    </p>
 
-                <!-- Department Name from Database -->
-                <h3>{{ department.name }}</h3>
+                    <details class="department-details">
 
+                        <summary>
+                            <span>Explore Department</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </summary>
 
-                <p class="department-subtitle">
-                    UMBB Academic Department
-                </p>
+                        <div class="details-content">
 
+                            <h4>About the Department</h4>
+                            <p>{{ department.description }}</p>
 
-                <!-- Department Description from Database -->
-                <p class="department-short-description">
-                    {{ department.description }}
-                </p>
+                            <h4>Academic Information</h4>
+                            <p>
+                                This department is part of the Faculty
+                                of Sciences at the University of
+                                M'hamed Bougara, Boumerdes.
+                            </p>
 
+                            <h4>Study System</h4>
+                            <p>
+                                Students can consult the university's
+                                official platforms for information
+                                about study programs and academic updates.
+                            </p>
 
-                <div class="department-tags">
-                    <span>Education</span>
-                    <span>Research</span>
-                    <span>University</span>
-                </div>
+                            <h4>University Website</h4>
 
+                            <div class="department-links">
+                                <a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-university"></i>
+                                    University Website
+                                </a>
 
-                <details class="department-details">
-
-                    <summary>
-                        <span>Explore Department</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </summary>
-
-                    <div class="details-content">
-
-                        <h4>About the Department</h4>
-
-                        <p>
-                            {{ department.description }}
-                        </p>
-
-                        <h4>Academic Information</h4>
-
-                        <p>
-                            This department is part of the Faculty
-                            of Sciences at the University of
-                            M'hamed Bougara, Boumerdes.
-                        </p>
-
-                        <h4>Study System</h4>
-
-                        <p>
-                            Students can consult the university's
-                            official platforms for information
-                            about study programs and academic updates.
-                        </p>
-
-                        <h4>University Website</h4>
-
-                        <div class="department-links">
-
-                            <a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
-
-                                <i class="fas fa-university"></i>
-                                University Website
-
-                            </a>
-
-                            <a href="https://fs.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
-
-                                <i class="fas fa-globe"></i>
-                                Faculty of Sciences
-
-                            </a>
+                                <a href="https://fs.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-globe"></i>
+                                    Faculty of Sciences
+                                </a>
+                            </div>
 
                         </div>
+                    </details>
 
-                    </div>
-
-                </details>
-
+                </div>
             </article>
 
             {% else %}
 
-            <p>
+            <p class="no-departments">
                 No departments are currently available.
             </p>
 
             {% endfor %}
 
         </div>
-
     </section>
 
-
-    <!-- Bottom Section -->
     <section class="departments-bottom">
-
         <div>
             <span>YOUR ACADEMIC JOURNEY STARTS HERE</span>
-
             <h2>Discover. Learn. Innovate.</h2>
-
             <p>
                 Explore the scientific fields and find the academic
                 path that matches your interests.
@@ -252,14 +197,12 @@
         </div>
 
         <a href="{{ url_for('announcements_page') }}" class="bottom-button">
-
             Latest Announcements
             <i class="fas fa-arrow-right"></i>
-
         </a>
-
     </section>
 
 </main>
 
 {% endblock %}
+```

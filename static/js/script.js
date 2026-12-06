@@ -1,99 +1,69 @@
 
-// =========================
-// STATISTICS ANIMATION
-// =========================
+document.addEventListener("DOMContentLoaded", function () {
 
-const cards = document.querySelectorAll(".stat-card");
-const counters = document.querySelectorAll(".counter");
+    // Select statistics elements
+    const section = document.querySelector(".home-statistics");
+    const cards = document.querySelectorAll(".home-stat-card");
+    const counters = document.querySelectorAll(".home-stat-card .counter");
 
+    if (!section || cards.length === 0) return;
 
-function animateCounter(counter) {
+    // Animate counter numbers
+    function animateCounter(counter) {
 
-    const target = Number(counter.dataset.target);
+        const target = Number(counter.dataset.target);
+        const duration = 2000;
+        const startTime = performance.now();
 
-    const duration = 2000;
+        function updateNumber(currentTime) {
 
-    const startTime = performance.now();
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
 
+            const easedProgress = 1 - Math.pow(1 - progress, 4);
+            const currentNumber = Math.floor(easedProgress * target);
 
-    function updateNumber(currentTime) {
+            counter.textContent = currentNumber.toLocaleString("en-US");
 
-        const elapsedTime = currentTime - startTime;
-
-        const progress = Math.min(elapsedTime / duration, 1);
-
-        // Smooth animation
-        const easedProgress = 1 - Math.pow(1 - progress, 4);
-
-        const currentNumber = Math.floor(easedProgress * target);
-
-        counter.textContent = currentNumber.toLocaleString("en-US");
-
-
-        if (progress < 1) {
-
-            requestAnimationFrame(updateNumber);
-
-        } else {
-
-            counter.textContent = target.toLocaleString("en-US");
-
+            if (progress < 1) {
+                requestAnimationFrame(updateNumber);
+            } else {
+                counter.textContent = target.toLocaleString("en-US");
+            }
         }
 
+        requestAnimationFrame(updateNumber);
     }
 
+    // Detect when statistics section enters the screen
+    const observer = new IntersectionObserver((entries, observer) => {
 
-    requestAnimationFrame(updateNumber);
+        entries.forEach(entry => {
 
-}
+            if (entry.isIntersecting) {
 
-
-// =========================
-// SCROLL ANIMATION
-// =========================
-
-const statisticsSection = document.querySelector(".statistics");
-
-
-if (statisticsSection) {
-
-    const statisticsObserver = new IntersectionObserver(
-
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    // Show the statistic cards
-                    cards.forEach(card => {
+                // Show cards one after another
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
                         card.classList.add("show");
-                    });
+                    }, index * 150);
+                });
 
+                // Start counting
+                counters.forEach(counter => {
+                    animateCounter(counter);
+                });
 
-                    // Start counting the numbers
-                    counters.forEach(counter => {
-                        animateCounter(counter);
-                    });
+                // Run animation only once
+                observer.unobserve(entry.target);
+            }
+        });
 
+    }, {
+        threshold: 0.25
+    });
 
-                    // Run the animation only once
-                    observer.unobserve(entry.target);
+    observer.observe(section);
 
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.25
-        }
-
-    );
-
-
-    statisticsObserver.observe(statisticsSection);
-
-}
+});
 

@@ -1,12 +1,4 @@
 <!DOCTYPE html>
-
-
-{% block page_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/announcements.css') }}">
-{% endblock %}
-
-
 <html lang="en">
 
 <head>
@@ -16,6 +8,8 @@
     <title>University of M'hamed Bougara | UMBB</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/announcements.css') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
@@ -28,7 +22,6 @@
 
             <a href="/" class="university-logo">
                 <img src="{{ url_for('static', filename='images/logoUniv.jpg') }}" alt="UMBB Logo">
-
                 <span>University of M'hamed Bougara</span>
             </a>
 
@@ -64,7 +57,7 @@
                         Building tomorrow through education and scientific research.
                     </p>
 
-                    <a href="#about" class="home-primary-button">
+                    <a href="{{ url_for('about_page') }}" class="home-primary-button">
                         Discover Our University
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -99,12 +92,12 @@
                 <span>Admissions</span>
             </a>
 
-            <a href="#student-services">
+            <a href="{{ url_for('services_page') }}">
                 <i class="fa-solid fa-users"></i>
                 <span>Student Services</span>
             </a>
 
-            <a href="#about">
+            <a href="{{ url_for('about_page') }}">
                 <i class="fa-solid fa-landmark"></i>
                 <span>About University</span>
             </a>
@@ -189,564 +182,6 @@
         </section>
 
 
-        <!-- ABOUT UNIVERSITY -->
-        <section class="home-about" id="about">
-
-            <div class="home-about-intro">
-
-                <div class="home-about-icon">
-                    <i class="fa-solid fa-landmark"></i>
-                </div>
-
-                <span>ABOUT OUR UNIVERSITY</span>
-
-                <h2>A History of Education and Progress</h2>
-
-                <p>
-                    The University of M'hamed Bougara has a rich history
-                    shaped by educational development, institutional
-                    transformation and scientific progress.
-
-                    Discover the important milestones that led to
-                    the establishment of UMBB.
-                </p>
-
-            </div>
-
-
-            <!-- HISTORY TIMELINE -->
-            <div class="home-history">
-
-                <div class="home-history-heading">
-                    <span>OUR JOURNEY</span>
-                    <h3>University History</h3>
-                    <p>From the first national institutes to the modern university.</p>
-                </div>
-
-
-                <div class="history-timeline">
-
-                    <article class="history-item">
-
-                        <div class="history-year">1964</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-industry"></i>
-                            </div>
-
-                            <h4>Creation of CAHT</h4>
-
-                            <p>
-                                Establishment of the African Centre for
-                                Hydrocarbons and Textiles (CAHT), under
-                                the supervision of the Ministry of
-                                Industry and Energy.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">1973</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-building-columns"></i>
-                            </div>
-
-                            <h4>Institutional Restructuring</h4>
-
-                            <p>
-                                CAHT was reorganized into two national institutes:
-                            </p>
-
-                            <ul>
-                                <li>INHC: National Institute of Hydrocarbons and Chemistry.</li>
-                                <li>INIL: National Institute of Light Industries.</li>
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">1980</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-gears"></i>
-                            </div>
-
-                            <h4>Creation of INELEC and INGM</h4>
-
-                            <p>
-                                Establishment of two national institutes
-                                under the Ministry of Heavy Industry:
-                            </p>
-
-                            <ul>
-                                <li>INELEC: National Institute of Electrical and Electronic Engineering.</li>
-                                <li>INGM: National Institute of Mechanical Engineering.</li>
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">1983</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                            </div>
-
-                            <h4>Academic Supervision</h4>
-
-                            <p>
-                                The Ministry of Higher Education and Scientific
-                                Research (MESRS) assumed academic supervision
-                                over all national institutes.
-                            </p>
-
-                            <small>Executive Decree No. 83-363 of May 28, 1983.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">1987</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-diagram-project"></i>
-                            </div>
-
-                            <h4>Restructuring of INIL</h4>
-
-                            <p>
-                                INIL was reorganized into three national institutes:
-                            </p>
-
-                            <ul>
-                                <li>INMC: National Institute of Construction Materials.</li>
-                                <li>INIM: National Institute of Industries.</li>
-                                <li>INIA: National Institute of Food Industries.</li>
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item history-highlight">
-
-                        <div class="history-year">1998</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-university"></i>
-                            </div>
-
-                            <h4>Establishment of UMBB</h4>
-
-                            <p>
-                                The University of M'hamed Bougara was officially
-                                established through the grouping of six national
-                                institutes: INHC, INIM, INMC, INIA, INELEC and INGM.
-                            </p>
-
-                            <small>Executive Decree No. 98-189 of June 2, 1998.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">1998</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-school"></i>
-                            </div>
-
-                            <h4>Creation of Three Faculties</h4>
-
-                            <p>
-                                Establishment of the Faculties of Science,
-                                Engineering Sciences, and Hydrocarbons and Chemistry.
-                            </p>
-
-                            <small>Decree No. 98-395 of December 2, 1998.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">2002</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-scale-balanced"></i>
-                            </div>
-
-                            <h4>Creation of the Faculty of Law</h4>
-
-                            <p>
-                                Establishment of the Faculty of Law and
-                                Commercial Sciences.
-                            </p>
-
-                            <small>Executive Decree No. 02-109 of April 3, 2002.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">2004</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-file-contract"></i>
-                            </div>
-
-                            <h4>Administrative Organization</h4>
-
-                            <p>
-                                An interministerial order established the
-                                administrative organization of the Rectorate,
-                                faculties, institutes, university annexes
-                                and common services.
-                            </p>
-
-                            <small>Interministerial Order of August 24, 2004.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">2004</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-file-signature"></i>
-                            </div>
-
-                            <h4>Amendment of the University Decree</h4>
-
-                            <p>
-                                Executive Decree No. 04-253 amended and
-                                supplemented the university's founding decree,
-                                specifying its faculties.
-                            </p>
-
-                            <small>August 29, 2004.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">2006</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-building-columns"></i>
-                            </div>
-
-                            <h4>Expansion of Academic Faculties</h4>
-
-                            <p>
-                                Two additional faculties were established:
-                                the Faculty of Law and the Faculty of Economic,
-                                Management and Commercial Sciences.
-                            </p>
-
-                            <small>Executive Decree No. 06-270 of August 16, 2006.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">2010</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-book-open"></i>
-                            </div>
-
-                            <h4>Further Institutional Development</h4>
-
-                            <p>
-                                Executive Decree No. 10-15 updated the number
-                                and academic responsibilities of the university's
-                                faculties and institute.
-                            </p>
-
-                            <small>January 12, 2010.</small>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="history-item">
-
-                        <div class="history-year">2019</div>
-
-                        <div class="history-content">
-
-                            <div class="history-icon">
-                                <i class="fa-solid fa-rocket"></i>
-                            </div>
-
-                            <h4>Modern Academic Structure</h4>
-
-                            <p>
-                                The university's structure was updated to include
-                                the Faculties of Science, Technology, Hydrocarbons
-                                and Chemistry, Economic Sciences, Law and Political
-                                Sciences, Letters and Languages, alongside the
-                                Institute of Electrical and Electronic Engineering.
-                            </p>
-
-                            <small>Executive Decree No. 19-204 of July 18, 2019.</small>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- STUDENT SERVICES -->
-        <section class="home-services" id="student-services">
-
-            <div class="home-section-heading">
-
-                <span>STUDENT LIFE</span>
-
-                <h2>Student Services</h2>
-
-                <p>
-                    Supporting students throughout their university journey
-                    through essential services and digital resources.
-                </p>
-
-            </div>
-
-
-            <div class="home-services-grid">
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-bed"></i>
-                    </div>
-
-                    <h3>University Accommodation</h3>
-
-                    <p>
-                        Nine university residences provide accommodation
-                        with a total capacity of approximately 15,590 beds
-                        across Boumerdes, Boudouaou, Corso, Zemmouri
-                        and Boudouaou El Bahri.
-                    </p>
-
-                    <span>9 Residences · 15,590 Beds</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-utensils"></i>
-                    </div>
-
-                    <h3>University Catering</h3>
-
-                    <p>
-                        Students benefit from meal services at university
-                        residences, in addition to a central restaurant
-                        located in Boudouaou.
-                    </p>
-
-                    <span>Student Dining Services</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-bus"></i>
-                    </div>
-
-                    <h3>University Transport</h3>
-
-                    <p>
-                        Urban transport includes 93 buses operating on
-                        6 routes, while semi-urban transport provides
-                        77 buses across 20 routes for eligible students.
-                    </p>
-
-                    <span>170 Buses · 26 Routes</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-money-bill-wave"></i>
-                    </div>
-
-                    <h3>Student Scholarships</h3>
-
-                    <p>
-                        Financial assistance is available to eligible
-                        regularly enrolled students according to the
-                        applicable family income requirements.
-                    </p>
-
-                    <span>Financial Student Support</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-heart-pulse"></i>
-                    </div>
-
-                    <h3>Healthcare Services</h3>
-
-                    <p>
-                        Student healthcare includes 9 medical units,
-                        supported by 18 doctors and 5 ambulances
-                        for health monitoring and assistance.
-                    </p>
-
-                    <span>9 Medical Units · 18 Doctors</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-laptop"></i>
-                    </div>
-
-                    <h3>Digital Learning Resources</h3>
-
-                    <p>
-                        Access digital learning platforms, university
-                        email, distance education, DSpace research
-                        repository and the SNDL documentation system.
-                    </p>
-
-                    <span>Online Academic Resources</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-
-                    <h3>University Library</h3>
-
-                    <p>
-                        The university library provides 1,000 study seats
-                        and 77 opening hours per week to support
-                        students and researchers.
-                    </p>
-
-                    <span>1,000 Seats · 77 Hours Weekly</span>
-
-                </article>
-
-
-                <article class="home-service-card">
-
-                    <div class="home-service-icon">
-                        <i class="fa-solid fa-people-group"></i>
-                    </div>
-
-                    <h3>Clubs and Activities</h3>
-
-                    <p>
-                        Students can participate in scientific clubs,
-                        associations, cultural events and sports activities
-                        that enrich university life.
-                    </p>
-
-                    <span>Scientific · Cultural · Sports</span>
-
-                </article>
-
-            </div>
-
-            <div class="home-services-note">
-                <i class="fa-solid fa-circle-info"></i>
-                <p>
-                    Service eligibility and application procedures are
-                    subject to the regulations of the University and
-                    the Directorate of University Services.
-                </p>
-            </div>
-
-        </section>
-
-
         <!-- ACADEMIC CALENDAR -->
         <section class="home-information" id="calendar">
 
@@ -792,103 +227,290 @@
 
 
         <!-- ADMISSIONS -->
+        <!-- Admissions & Registration Section -->
         <section class="home-admissions" id="admissions">
 
-            <div class="home-admissions-content">
+            <div class="admissions-container">
 
-                <div class="home-info-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
+                <!-- Section Heading -->
+                <div class="admissions-heading">
+                    <span class="admissions-subtitle">ADMISSIONS & REGISTRATION</span>
+
+                    <h2>Join our academic community</h2>
+
+                    <p class="lmd-description">
+                    The university's study system is based on the... system.
+                        <strong>LMD</strong>, which consists of three cycles:
+                        Bachelor’s, Master’s, and Doctorate, offering students
+                        a structured and progressive academic path.
+                    </p>
                 </div>
 
-                <span>YOUR FUTURE STARTS HERE</span>
+                <!-- Admission Cards -->
+                <div class="admissions-cards">
 
-                <h2>Admissions and Registration</h2>
+                    <div class="admission-card">
+                        <div class="admission-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
 
-                <p>
-                    Begin your academic journey at the University
-                    of M'hamed Bougara. Explore information about
-                    university admission, academic registration
-                    and student enrollment.
-                </p>
+                        <span class="admission-number">01</span>
 
-                <div class="home-admission-steps">
+                        <h3>The New Baccalaureate</h3>
 
-                    <div>
-                        <span>01</span>
-                        <p>Review official admission announcements.</p>
+                        <h4>Licence / Ingénieur</h4>
+
+                        <p>For recent baccalaureate degree holders,
+                        with guidance provided via the PROGRES platform.
+                        </p>
+
+                        <a href="https://www.orientation-esi.dz/" target="_blank">
+                            the details
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
 
-                    <div>
-                        <span>02</span>
-                        <p>Prepare the required registration documents.</p>
+                    <div class="admission-card">
+                        <div class="admission-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <span class="admission-number">02</span>
+
+                        <h3>Master</h3>
+
+                        <h4>Master</h4>
+
+                        <p>
+                        Intended for students who hold a bachelor’s degree,
+                        subject to admission requirements and available specializations.
+                        </p>
+
+                        <a href="{{ url_for('announcements_page') }}">
+                        the details
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
 
-                    <div>
-                        <span>03</span>
-                        <p>Complete the registration procedures according
-                            to the official instructions.</p>
+                    <div class="admission-card">
+                        <div class="admission-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <span class="admission-number">03</span>
+
+                        <h3>International Students</h3>
+
+                        <h4>International Students</h4>
+
+                        <p>
+                        Information regarding admission requirements for international students,
+                        as well as registration and visa procedures.
+                        </p>
+
+                        <a href="{{ url_for('announcements_page') }}">
+                            the details
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
 
                 </div>
 
-                <a href="{{ url_for('announcements_page') }}" class="home-info-button">
-                    Explore Announcements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <!-- Registration Process -->
+                <div class="registration-process">
+
+                    <div class="process-heading">
+                        <span>HOW TO REGISTER</span>
+                        <h3>Registration Steps</h3>
+                        <p>Four basic stages to complete the registration process</p>
+                    </div>
+
+                    <div class="process-steps">
+
+                        <div class="process-step">
+                            <div class="step-circle">01</div>
+                            <h4>Initial Registration</h4>
+                            <p>Via the ministerial portal PROGRES</p>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-circle">02</div>
+                            <h4>Confirming the direction</h4>
+                            <p>Viewing the results and confirming your preference</p>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-circle">03</div>
+                            <h4>Payment of registration rights</h4>
+                            <p>Electronically via the Edahabia card</p>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-circle">04</div>
+                            <h4>Receiving the student ID card</h4>
+                            <p>From the university or via a digital card</p>
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- LATEST ANNOUNCEMENTS -->
-        <section class="home-announcements" id="announcements">
 
-            <div class="home-section-heading">
 
-                <span>STAY CONNECTED</span>
 
-                <h2>Latest Announcements</h2>
+        <!-- =========================================
+     LATEST ANNOUNCEMENTS
+========================================= -->
+
+        <section class="umbb-announcements home-announcements">
+
+            <header class="umbb-ann-heading">
+
+                <span class="umbb-ann-eyebrow">LATEST NEWS & UPDATES</span>
+
+                <h1>Latest Announcements</h1>
 
                 <p>
-                    Follow the latest university news and important updates.
+                    Discover the latest news, academic updates
+                    and important events at the University of Boumerdes.
                 </p>
 
-            </div>
+            </header>
 
 
-            <div class="home-announcements-grid">
+            {% if announcements %}
 
-                {% for announcement in announcements %}
+            <div class="umbb-ann-viewport">
 
-                <article class="home-announcement-card">
+                <div class="umbb-ann-track">
 
-                    <div class="home-announcement-icon">
-                        <i class="fa-solid fa-bullhorn"></i>
+                    <!-- FIRST GROUP -->
+
+                    <div class="umbb-ann-group">
+
+                        {% for announcement in announcements %}
+
+                        <article class="umbb-ann-card">
+
+                            <div class="umbb-ann-image">
+
+                                {% if announcement.image_filename %}
+
+                                <img src="{{ url_for('static', filename='uploads/' + announcement.image_filename) }}"
+                                    alt="{{ announcement.title }}" loading="lazy">
+
+                                {% else %}
+
+                                <div class="umbb-ann-placeholder">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                    <span>UNIVERSITY ANNOUNCEMENT</span>
+                                </div>
+
+                                {% endif %}
+
+                                <span class="umbb-ann-category">
+                                    {{ announcement.category }}
+                                </span>
+
+                            </div>
+
+                            <div class="umbb-ann-body">
+
+                                <div class="umbb-ann-date">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    {{ announcement.created_at.strftime('%d %B %Y') }}
+                                </div>
+
+                                <h2>{{ announcement.title }}</h2>
+
+                                <p>{{ announcement.content }}</p>
+
+                                <div class="umbb-ann-footer">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    University of Boumerdes
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        {% endfor %}
+
                     </div>
 
-                    <span>{{ announcement.category }}</span>
 
-                    <h3>{{ announcement.title }}</h3>
+                    <!-- DUPLICATE GROUP FOR INFINITE MOVEMENT -->
 
-                    <p>{{ announcement.content }}</p>
+                    <div class="umbb-ann-group" aria-hidden="true">
 
-                    <small>
-                        {{ announcement.created_at.strftime('%Y-%m-%d') }}
-                    </small>
+                        {% for announcement in announcements %}
 
-                </article>
+                        <article class="umbb-ann-card">
 
-                {% else %}
+                            <div class="umbb-ann-image">
 
-                <p class="home-no-announcements">
-                    No announcements available at the moment.
-                </p>
+                                {% if announcement.image_filename %}
 
-                {% endfor %}
+                                <img src="{{ url_for('static', filename='uploads/' + announcement.image_filename) }}"
+                                    alt="" loading="lazy">
+
+                                {% else %}
+
+                                <div class="umbb-ann-placeholder">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                    <span>UNIVERSITY ANNOUNCEMENT</span>
+                                </div>
+
+                                {% endif %}
+
+                                <span class="umbb-ann-category">
+                                    {{ announcement.category }}
+                                </span>
+
+                            </div>
+
+                            <div class="umbb-ann-body">
+
+                                <div class="umbb-ann-date">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    {{ announcement.created_at.strftime('%d %B %Y') }}
+                                </div>
+
+                                <h2>{{ announcement.title }}</h2>
+
+                                <p>{{ announcement.content }}</p>
+
+                                <div class="umbb-ann-footer">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    University of Boumerdes
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
 
             </div>
 
+            {% else %}
+
+            <div class="umbb-ann-empty">
+                <i class="fa-regular fa-newspaper"></i>
+                <h2>No Announcements Yet</h2>
+                <p>There are currently no announcements available.</p>
+            </div>
+
+            {% endif %}
 
             <div class="home-announcements-link">
                 <a href="{{ url_for('announcements_page') }}">
@@ -912,9 +534,20 @@
                     <h3>University</h3>
 
                     <ul>
-                        <li><a href="#about">University History</a></li>
-                        <li><a href="{{ url_for('departments_page') }}">Faculties and Departments</a></li>
-                        <li><a href="#student-services">Student Services</a></li>
+                        <li>
+                            <a href="{{ url_for('about_page') }}">University History</a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('departments_page') }}">
+                                Faculties and Departments
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('services_page') }}">Student Services</a>
+                        </li>
+
                         <li><a href="#admissions">Admissions</a></li>
                         <li><a href="#calendar">Academic Calendar</a></li>
                     </ul>
@@ -982,11 +615,13 @@
                     <h3>Location</h3>
 
                     <div class="footer-map">
+
                         <iframe
                             src="https://www.google.com/maps?q=Universit%C3%A9+M%27hamed+Bougara+Boumerdes&output=embed"
                             width="100%" height="250" style="border:0;" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" title="University of M'hamed Bougara Location">
                         </iframe>
+
                     </div>
 
 
@@ -1015,9 +650,11 @@
             <div class="university-footer-bottom">
 
                 <div class="footer-bottom-logo">
+
                     <img src="{{ url_for('static', filename='images/logoUniv.jpg') }}" alt="UMBB Logo">
 
                     <span>University of M'hamed Bougara</span>
+
                 </div>
 
                 <p>
